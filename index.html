@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CV & Portofolio Nanda Rahma Ayu Cahyaningtyas — Mahasiswa Statistika Terapan dan Komputasi, Universitas Negeri Semarang." />
+  <title>CV &amp; Portofolio — Nanda Rahma Ayu Cahyaningtyas</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --bg-accent: radial-gradient(circle at top right, rgba(37, 99, 235, 0.10), transparent 45%);
+      --header-bg: rgba(255, 255, 255, 0.82);
+      --card: #ffffff;
+      --surface: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: rgba(37, 99, 235, 0.10);
+      --border: #e2e8f0;
+      --shadow: 0 10px 25px -12px rgba(15, 23, 42, 0.14);
+      --radius: 16px;
+    }
+
+    body.dark {
+      --bg: #0b1120;
+      --bg-accent: radial-gradient(circle at top right, rgba(96, 165, 250, 0.14), transparent 45%);
+      --header-bg: rgba(15, 23, 42, 0.82);
+      --card: #111c31;
+      --surface: #17233b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #60a5fa;
+      --accent-hover: #93c5fd;
+      --accent-soft: rgba(96, 165, 250, 0.14);
+      --border: #24324d;
+      --shadow: 0 14px 30px -14px rgba(0, 0, 0, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: var(--bg);
+      background-image: var(--bg-accent);
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.65;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--header-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    @media (max-width: 719px) {
+      .site-header {
+        position: static;
+      }
+    }
+
+    .header-inner,
+    main,
+    footer {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px 20px;
+    }
+
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-role {
+      font-size: 0.875rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      align-items: center;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+    }
+
+    nav a {
+      color: var(--muted);
+      font-size: 0.92rem;
+      padding: 4px 2px;
+    }
+
+    nav a:hover {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    button,
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      padding: 9px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 600;
+      font-family: inherit;
+      text-decoration: none;
+      transition: transform 0.15s ease, border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    button:hover,
+    .btn-link:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+
+    button:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    body.dark .btn-primary {
+      color: #0b1120;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: #ffffff;
+    }
+
+    body.dark .btn-primary:hover {
+      color: #0b1120;
+    }
+
+    main {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      padding-top: 24px;
+      padding-bottom: 32px;
+    }
+
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 84px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--card) 0%, var(--surface) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.65rem, 3vw, 2.2rem);
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    h2 {
+      margin: 0 0 16px;
+      font-size: 1.25rem;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h2::before {
+      content: "";
+      width: 4px;
+      height: 20px;
+      border-radius: 999px;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    h3 {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+    }
+
+    p {
+      margin: 0 0 12px;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .detail-box {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      color: var(--muted);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 720px) {
+      .two-col {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .timeline-item {
+      padding: 16px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+    }
+
+    .timeline-meta {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .skills-grid {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+
+    .skill-item {
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-weight: 600;
+      font-size: 0.94rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .skill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    body.dark .filter-btn.active {
+      color: #0b1120;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .project-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .tech-badge {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.88rem;
+      padding-bottom: 28px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-name">Nanda Rahma Ayu Cahyaningtyas</span>
+        <span class="brand-role">Mahasiswa</span>
+      </div>
+      <nav aria-label="Navigasi utama">
+        <a href="#tentang">Tentang</a>
+        <a href="#pendidikan">Pendidikan</a>
+        <a href="#pengalaman">Pengalaman</a>
+        <a href="#keahlian">Keahlian</a>
+        <a href="#proyek">Proyek</a>
+        <a href="#kontak">Kontak</a>
+        <button id="themeToggle" type="button">Mode Gelap</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Section 1: Tentang -->
+    <section id="tentang" class="hero">
+      <span class="hero-badge">Mahasiswa • Statistika Terapan &amp; Komputasi</span>
+      <h1>Halo, saya Nanda Rahma Ayu Cahyaningtyas</h1>
+      <p class="muted">
+        Saya mahasiswa Program Studi Statistika Terapan dan Komputasi di Universitas Negeri Semarang yang aktif mendalami pengembangan web serta pengolahan data. Melalui halaman portofolio ini, saya mendokumentasikan latar belakang, keterampilan, dan proyek-proyek yang telah saya bangun.
+      </p>
+      <div class="hero-actions">
+        <button id="detailToggle" type="button" class="btn-primary">Lihat Detail Singkat</button>
+        <a href="#proyek" class="btn-link">Jelajahi Proyek</a>
+      </div>
+      <div id="detailBox" class="detail-box hidden">
+        Fokus belajar saat ini: HTML, CSS responsif, JavaScript dasar &amp; DOM, Git/GitHub, serta pemanfaatan API untuk aplikasi web interaktif.
+      </div>
+    </section>
+
+    <!-- Section 2 & 3: Pendidikan & Pengalaman -->
+    <div class="two-col">
+      <section id="pendidikan">
+        <h2>Pendidikan</h2>
+        <div class="timeline">
+          <article class="timeline-item">
+            <div class="timeline-meta">2026 – Sekarang</div>
+            <h3>Universitas Negeri Semarang</h3>
+            <p class="muted">Program Studi Statistika Terapan dan Komputasi — Fokus pada statistika, pengolahan data, komputasi, dan pengembangan web.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="pengalaman">
+        <h2>Pengalaman</h2>
+        <div class="timeline">
+          <article class="timeline-item">
+            <div class="timeline-meta">2026 • Proyek Mandiri</div>
+            <h3>Pengembang Web Pemula</h3>
+            <p class="muted">Membangun antarmuka web responsif menggunakan HTML, CSS, dan JavaScript serta mengelola repositori di GitHub.</p>
+          </article>
+          <article class="timeline-item">
+            <div class="timeline-meta">2026 • Akademik</div>
+            <h3>Mahasiswa Statistika Terapan dan Komputasi</h3>
+            <p class="muted">Mendalami dasar-dasar statistika, komputasi, pengolahan data, serta penerapan pemrograman web secara bertahap.</p>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <!-- Section 4: Keahlian -->
+    <section id="keahlian">
+      <h2>Keahlian</h2>
+      <ul class="skills-grid">
+        <li class="skill-item"><span class="skill-dot"></span>HTML5 &amp; CSS3 Responsif</li>
+        <li class="skill-item"><span class="skill-dot"></span>JavaScript Dasar &amp; DOM</li>
+        <li class="skill-item"><span class="skill-dot"></span>Git &amp; GitHub</li>
+        <li class="skill-item"><span class="skill-dot"></span>Pemanfaatan API Dasar</li>
+      </ul>
+    </section>
+
+    <!-- Section 5: Proyek -->
+    <section id="proyek">
+      <h2>Proyek</h2>
+      <div class="filter-bar" role="group" aria-label="Filter proyek">
+        <button type="button" class="filter-btn active" data-filter="Semua">Semua</button>
+        <button type="button" class="filter-btn" data-filter="HTML, JS">HTML, JS</button>
+      </div>
+      <div id="projectList" class="projects-grid"></div>
+    </section>
+
+    <!-- Section 6: Kontak -->
+    <section id="kontak">
+      <h2>Kontak</h2>
+      <p class="muted">Tertarik berdiskusi, berkolaborasi dalam tugas kuliah, atau melihat kode proyek saya? Hubungi saya melalui GitHub di bawah ini.</p>
+      <div class="contact-actions">
+        <a class="btn-link btn-primary" href="https://github.com/nan689-glitch" target="_blank" rel="noopener noreferrer">Kunjungi GitHub Saya</a>
+        <!-- Contoh jika ingin menambah email nanti:
+        <a class="btn-link" href="mailto:emailanda@example.com">Kirim Email</a>
+        -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="muted">
+    © 2026 Nanda Rahma Ayu Cahyaningtyas — Dibuat untuk CV &amp; Portofolio Web
+  </footer>
+
+  <script>
+    // Tambahkan atau ubah daftar proyek Anda di array ini
+    const projects = [
+      {
+        judul: "Naira Kopi",
+        tech: "HTML, JS",
+        deskripsi: "Halaman web bertema kedai kopi yang dibangun menggunakan HTML, CSS, dan JavaScript.",
+        link: "https://github.com/nan689-glitch/toko-kopi"
+      },
+      {
+        judul: "Catatan Harian Web",
+        tech: "HTML, JS",
+        deskripsi: "Aplikasi web sederhana untuk mencatat aktivitas harian secara interaktif di browser.",
+        link: "https://github.com/nan689-glitch/catatan-harian"
+      }
+    ];
+
+    function renderCard(project) {
+      return `
+        <article class="project-card">
+          <div>
+            <span class="tech-badge">${project.tech}</span>
+            <h3>${project.judul}</h3>
+            <p class="muted">${project.deskripsi}</p>
+          </div>
+          <div>
+            <a href="${project.link}" target="_blank" rel="noopener noreferrer">Lihat di GitHub →</a>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderProjects(filterTech = "Semua") {
+      const container = document.getElementById("projectList");
+      const filtered = filterTech === "Semua"
+        ? projects
+        : projects.filter((item) => item.tech === filterTech);
+
+      container.innerHTML = filtered.map(renderCard).join("");
+    }
+
+    const themeToggleBtn = document.getElementById("themeToggle");
+
+    function applyTheme(isDark) {
+      document.body.classList.toggle("dark", isDark);
+      themeToggleBtn.textContent = isDark ? "Mode Terang" : "Mode Gelap";
+    }
+
+    const savedTheme = localStorage.getItem("portfolio-theme");
+    applyTheme(savedTheme === "dark");
+
+    themeToggleBtn.addEventListener("click", () => {
+      const nextDark = !document.body.classList.contains("dark");
+      applyTheme(nextDark);
+      localStorage.setItem("portfolio-theme", nextDark ? "dark" : "light");
+    });
+
+    document.getElementById("detailToggle").addEventListener("click", (e) => {
+      const box = document.getElementById("detailBox");
+      box.classList.toggle("hidden");
+      e.currentTarget.textContent = box.classList.contains("hidden")
+        ? "Lihat Detail Singkat"
+        : "Sembunyikan Detail";
+    });
+
+    const filterButtons = document.querySelectorAll("[data-filter]");
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach((item) => item.classList.remove("active"));
+        btn.classList.add("active");
+        renderProjects(btn.dataset.filter);
+      });
+    });
+
+    renderProjects();
+  </script>
+</body>
+</html>
