@@ -1,26 +1,27 @@
 # CV & Portofolio — Nanda Rahma Ayu Cahyaningtyas
 
-Website CV dan portofolio statis siap tayang menggunakan **GitHub Pages**.
+Website CV dan portofolio pribadi milik **Nanda Rahma Ayu Cahyaningtyas**, mahasiswa Program Studi **Statistika Terapan dan Komputasi**, **Universitas Negeri Semarang**.
 
-## Struktur File
+## Fitur Halaman
 
-- `index.html` — Halaman utama portofolio (HTML, CSS, dan JavaScript dalam satu file agar mudah di-hosting).
-- `.nojekyll` — Menandakan situs ini statis murni tanpa pemrosesan Jekyll di GitHub Pages.
-- `project mini.html` — Salinan awal sebelum diubah menjadi `index.html` (boleh dihapus sebelum upload jika ingin repositori lebih rapi).
+- **Profil & Detail Interaktif**: Ringkasan profil dengan tombol untuk menampilkan atau menyembunyikan detail fokus belajar.
+- **Pendidikan & Pengalaman**: Informasi latar belakang pendidikan serta pengalaman akademik dan proyek mandiri.
+- **Keahlian**: Daftar keterampilan meliputi HTML5 & CSS3 Responsif, JavaScript Dasar & DOM, Git & GitHub, serta Pemanfaatan API Dasar.
+- **Etalase Proyek**: Daftar proyek web (`Naira Kopi` dan `Catatan Harian Web`) dengan filter kategori interaktif.
+- **Mode Terang & Gelap**: Dukungan tema terang/gelap yang menyimpan preferensi pengunjung di browser (`localStorage`).
+- **Desain Responsif**: Tata letak menyesuaikan layar desktop maupun perangkat mobile.
 
-## Cara Upload ke GitHub Pages (Tanpa Install Git)
+## Teknologi yang Digunakan
 
-1. Buka [GitHub](https://github.com/) dan login ke akun Anda (`nan689-glitch`).
-2. Klik tombol **+** di kanan atas → **New repository**.
-3. Isi nama repositori, misalnya `cv-portofolio` (atau `nan689-glitch.github.io` jika ingin alamat utamanya langsung `https://nan689-glitch.github.io/`), pilih **Public**, lalu klik **Create repository**.
-4. Di halaman repositori baru, klik **uploading an existing file**.
-5. Seret dan lepas file `index.html` dan `.nojekyll` dari folder project `cv-portofolio` Anda, lalu klik **Commit changes**.
-6. Masuk ke tab **Settings** → menu **Pages** (di sisi kiri).
-7. Pada bagian **Build and deployment**:
-   - **Source**: pilih `Deploy from a branch`
-   - **Branch**: pilih `main` dan folder `/ (root)`, lalu klik **Save**.
-8. Tunggu 1–3 menit lalu refresh halaman **Settings → Pages**. Link website online Anda akan muncul di bagian atas (contoh: `https://nan689-glitch.github.io/cv-portofolio/`).
+- **HTML5**
+- **CSS3** (Custom Properties, Flexbox, CSS Grid, Dark Mode)
+- **JavaScript** (DOM Manipulation & `localStorage`)
 
-## Catatan Penyesuaian
+## Struktur Repositori
 
-Anda dapat menambahkan proyek baru di array `projects` pada bagian `<script>` di `index.html` atau memperbarui riwayat organisasi/kepanitiaan pada bagian **Pengalaman** kapan saja.
+- `index.html` — Halaman utama CV dan portofolio.
+- `.nojekyll` — Konfigurasi agar GitHub Pages menyajikan file statis secara langsung.
+
+## Kontak
+
+- **GitHub**: [nan689-glitch](https://github.com/nan689-glitch)
