@@ -506,11 +506,12 @@
     <!-- Section 5: Proyek -->
     <section id="proyek">
       <h2>Proyek</h2>
-      <div class="filter-bar" role="group" aria-label="Filter proyek">
+      <div id="filterBar" class="filter-bar" role="group" aria-label="Filter proyek">
         <button type="button" class="filter-btn active" data-filter="Semua">Semua</button>
-        <button type="button" class="filter-btn" data-filter="HTML, JS">HTML, JS</button>
       </div>
-      <div id="projectList" class="projects-grid"></div>
+      <div id="projectList" class="projects-grid">
+        <p class="muted">Memuat daftar proyek dari GitHub...</p>
+      </div>
     </section>
 
     <!-- Section 6: Kontak -->
@@ -531,44 +532,107 @@
   </footer>
 
   <script>
-    // Tambahkan atau ubah daftar proyek Anda di array ini
-    const projects = [
+    const GITHUB_USERNAME = "nan689-glitch";
+
+    // Data cadangan jika request ke GitHub API gagal atau belum ada repositori publik
+    const fallbackProjects = [
       {
-        judul: "Naira Kopi",
-        tech: "HTML, JS",
-        deskripsi: "Halaman web bertema kedai kopi yang dibangun menggunakan HTML, CSS, dan JavaScript.",
-        link: "https://github.com/nan689-glitch/toko-kopi"
-      },
-      {
-        judul: "Catatan Harian Web",
-        tech: "HTML, JS",
-        deskripsi: "Aplikasi web sederhana untuk mencatat aktivitas harian secara interaktif di browser.",
-        link: "https://github.com/nan689-glitch/catatan-harian"
+        judul: "CV & Portofolio Web",
+        tech: "HTML",
+        deskripsi: "Halaman CV dan portofolio pribadi yang tayang di GitHub Pages.",
+        link: "https://github.com/nan689-glitch/nan689-glitch.github.io"
       }
     ];
 
+    let activeProjects = [...fallbackProjects];
+    let activeFilter = "Semua";
+
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
     function renderCard(project) {
+      const safeTech = escapeHtml(project.tech || "Umum");
+      const safeJudul = escapeHtml(project.judul || "Tanpa Judul");
+      const safeDeskripsi = project.deskripsi ? escapeHtml(project.deskripsi) : "";
+      const safeLink = /^https?:\/\//i.test(project.link || "") ? project.link : "#";
+
       return `
         <article class="project-card">
           <div>
-            <span class="tech-badge">${project.tech}</span>
-            <h3>${project.judul}</h3>
-            <p class="muted">${project.deskripsi}</p>
+            <span class="tech-badge">${safeTech}</span>
+            <h3>${safeJudul}</h3>
+            ${safeDeskripsi ? `<p class="muted">${safeDeskripsi}</p>` : ""}
           </div>
           <div>
-            <a href="${project.link}" target="_blank" rel="noopener noreferrer">Lihat di GitHub →</a>
+            <a href="${escapeHtml(safeLink)}" target="_blank" rel="noopener noreferrer">Lihat di GitHub →</a>
           </div>
         </article>
       `;
     }
 
+    function renderFilterButtons() {
+      const filterBar = document.getElementById("filterBar");
+      const categories = ["Semua", ...new Set(activeProjects.map((item) => item.tech).filter(Boolean))];
+
+      filterBar.innerHTML = categories
+        .map((cat) => {
+          const isActive = cat === activeFilter ? "active" : "";
+          return `<button type="button" class="filter-btn ${isActive}" data-filter="${escapeHtml(cat)}">${escapeHtml(cat)}</button>`;
+        })
+        .join("");
+
+      filterBar.querySelectorAll("[data-filter]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeFilter = btn.dataset.filter;
+          renderFilterButtons();
+          renderProjects(activeFilter);
+        });
+      });
+    }
+
     function renderProjects(filterTech = "Semua") {
       const container = document.getElementById("projectList");
       const filtered = filterTech === "Semua"
-        ? projects
-        : projects.filter((item) => item.tech === filterTech);
+        ? activeProjects
+        : activeProjects.filter((item) => item.tech === filterTech);
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<p class="muted">Belum ada proyek untuk kategori ini.</p>`;
+        return;
+      }
 
       container.innerHTML = filtered.map(renderCard).join("");
+    }
+
+    async function loadGitHubProjects() {
+      try {
+        const res = await fetch(`https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated`);
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+
+        const repos = await res.json();
+        if (!Array.isArray(repos) || repos.length === 0) {
+          throw new Error("Daftar repositori kosong");
+        }
+
+        activeProjects = repos.map((repo) => ({
+          judul: repo.name || "Repositori",
+          tech: repo.language || "Web",
+          deskripsi: repo.description ? repo.description : "",
+          link: repo.html_url
+        }));
+      } catch (err) {
+        // Fallback ke daftar proyek lokal bila API gagal atau limit tercapai
+        activeProjects = [...fallbackProjects];
+      }
+
+      activeFilter = "Semua";
+      renderFilterButtons();
+      renderProjects(activeFilter);
     }
 
     const themeToggleBtn = document.getElementById("themeToggle");
@@ -595,16 +659,9 @@
         : "Sembunyikan Detail";
     });
 
-    const filterButtons = document.querySelectorAll("[data-filter]");
-    filterButtons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        filterButtons.forEach((item) => item.classList.remove("active"));
-        btn.classList.add("active");
-        renderProjects(btn.dataset.filter);
-      });
-    });
-
+    renderFilterButtons();
     renderProjects();
+    loadGitHubProjects();
   </script>
 </body>
 </html>
