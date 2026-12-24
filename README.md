@@ -20,6 +20,7 @@ Website CV dan portofolio pribadi milik **Nanda Rahma Ayu Cahyaningtyas**, mahas
 ## Struktur Repositori
 
 - `index.html` — Halaman utama CV dan portofolio.
+- `katalog.html` — Halaman proyek *Katalog Produk Interaktif* berbasis React dan DummyJSON REST API.
 - `.nojekyll` — Konfigurasi agar GitHub Pages menyajikan file statis secara langsung.
 
 ## Kontak
