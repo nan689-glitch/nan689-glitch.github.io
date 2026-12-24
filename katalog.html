@@ -189,7 +189,7 @@
 
     @media (min-width: 640px) {
       .controls {
-        grid-template-columns: 2fr 1fr;
+        grid-template-columns: 2fr 1fr 1fr;
       }
     }
 
@@ -317,17 +317,53 @@
       color: var(--accent);
     }
 
+    .product-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .stock-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .stock-badge.out {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
     .product-title {
       margin: 0;
       font-size: 1rem;
       line-height: 1.35;
     }
 
+    .product-price-wrap {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
     .product-price {
       font-size: 1.1rem;
       font-weight: 700;
       color: var(--accent);
-      margin-top: auto;
+    }
+
+    .price-note {
+      font-size: 0.76rem;
+      color: var(--muted);
     }
 
     .state-box {
@@ -388,9 +424,20 @@
   <script type="text/babel">
     const { useState, useEffect } = React;
     const PRODUCTS_API = "https://dummyjson.com/products?limit=30";
+    const USD_TO_IDR = 16000;
+
+    function formatRupiah(usdPrice) {
+      const idrValue = Math.round(Number(usdPrice) * USD_TO_IDR);
+      return new Intl.NumberFormat("id-ID", {
+        style: "currency",
+        currency: "IDR",
+        maximumFractionDigits: 0
+      }).format(idrValue);
+    }
 
     function ProductCard({ product }) {
       const [imgFailed, setImgFailed] = useState(false);
+      const isOutOfStock = Number(product.stock) === 0;
 
       return (
         <article className="product-card">
@@ -408,9 +455,17 @@
             )}
           </div>
           <div className="product-body">
-            <span className="category-badge">{product.category}</span>
+            <div className="product-meta-row">
+              <span className="category-badge">{product.category}</span>
+              <span className={`stock-badge ${isOutOfStock ? "out" : ""}`}>
+                {isOutOfStock ? "Stok habis" : `Stok: ${product.stock}`}
+              </span>
+            </div>
             <h2 className="product-title">{product.title}</h2>
-            <div className="product-price">${Number(product.price).toFixed(2)}</div>
+            <div className="product-price-wrap">
+              <div className="product-price">{formatRupiah(product.price)}</div>
+              <span className="price-note">Harga perkiraan</span>
+            </div>
           </div>
         </article>
       );
@@ -422,6 +477,7 @@
       const [error, setError] = useState("");
       const [searchQuery, setSearchQuery] = useState("");
       const [selectedCategory, setSelectedCategory] = useState("Semua");
+      const [selectedPriceRange, setSelectedPriceRange] = useState("Semua");
       const [isDark, setIsDark] = useState(() => localStorage.getItem("portfolio-theme") === "dark");
 
       useEffect(() => {
@@ -455,13 +511,27 @@
       const filteredProducts = products.filter((item) => {
         const matchesTitle = item.title.toLowerCase().includes(searchQuery.trim().toLowerCase());
         const matchesCategory = selectedCategory === "Semua" || item.category === selectedCategory;
-        return matchesTitle && matchesCategory;
+
+        const idrPrice = Number(item.price) * USD_TO_IDR;
+        let matchesPrice = true;
+        if (selectedPriceRange === "murah") {
+          matchesPrice = idrPrice < 250000;
+        } else if (selectedPriceRange === "sedang") {
+          matchesPrice = idrPrice >= 250000 && idrPrice <= 1000000;
+        } else if (selectedPriceRange === "mahal") {
+          matchesPrice = idrPrice > 1000000;
+        }
+
+        return matchesTitle && matchesCategory && matchesPrice;
       });
 
       function resetFilters() {
         setSearchQuery("");
         setSelectedCategory("Semua");
+        setSelectedPriceRange("Semua");
       }
+
+      const hasActiveFilter = Boolean(searchQuery) || selectedCategory !== "Semua" || selectedPriceRange !== "Semua";
 
       return (
         <>
@@ -484,7 +554,7 @@
             <section className="panel">
               <h1>Eksplorasi Katalog Produk</h1>
               <p className="muted">
-                Data diambil dari DummyJSON API dan disaring langsung di browser berdasarkan nama produk dan kategori.
+                Data diambil dari DummyJSON API, dikonversi ke Rupiah (kurs contoh Rp 16.000/USD), dan disaring langsung di browser.
               </p>
 
               <div className="controls">
@@ -515,12 +585,27 @@
                     ))}
                   </select>
                 </div>
+
+                <div className="field-group">
+                  <label className="field-label" htmlFor="priceSelect">Filter harga</label>
+                  <select
+                    id="priceSelect"
+                    value={selectedPriceRange}
+                    onChange={(e) => setSelectedPriceRange(e.target.value)}
+                    disabled={loading || Boolean(error)}
+                  >
+                    <option value="Semua">Semua Harga</option>
+                    <option value="murah">Di bawah Rp 250.000</option>
+                    <option value="sedang">Rp 250.000 – Rp 1.000.000</option>
+                    <option value="mahal">Di atas Rp 1.000.000</option>
+                  </select>
+                </div>
               </div>
 
               {!loading && !error && (
                 <div className="status-bar">
                   <span>Menampilkan {filteredProducts.length} dari {products.length} produk</span>
-                  {(searchQuery || selectedCategory !== "Semua") && (
+                  {hasActiveFilter && (
                     <button type="button" onClick={resetFilters}>Reset Filter</button>
                   )}
                 </div>
@@ -547,8 +632,8 @@
             {!loading && !error && filteredProducts.length === 0 && (
               <div className="state-box">
                 <strong>Produk tidak ditemukan</strong>
-                <p className="muted">Coba ubah kata kunci pencarian atau pilih kategori "Semua".</p>
-                {(searchQuery || selectedCategory !== "Semua") && (
+                <p className="muted">Coba ubah kata kunci pencarian, kategori, atau rentang harga.</p>
+                {hasActiveFilter && (
                   <button type="button" className="btn-primary" onClick={resetFilters}>
                     Tampilkan Semua Produk
                   </button>
