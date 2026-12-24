@@ -534,6 +534,16 @@
   <script>
     const GITHUB_USERNAME = "nan689-glitch";
 
+    // Proyek lokal yang selalu ditampilkan bersama repositori GitHub
+    const featuredProjects = [
+      {
+        judul: "Katalog Produk Interaktif",
+        tech: "React, REST API",
+        deskripsi: "Katalog produk responsif berbasis React dengan pencarian, filter kategori, dan integrasi DummyJSON API.",
+        link: "katalog.html"
+      }
+    ];
+
     // Data cadangan jika request ke GitHub API gagal atau belum ada repositori publik
     const fallbackProjects = [
       {
@@ -544,7 +554,7 @@
       }
     ];
 
-    let activeProjects = [...fallbackProjects];
+    let activeProjects = [...featuredProjects, ...fallbackProjects];
     let activeFilter = "Semua";
 
     function escapeHtml(text) {
@@ -557,7 +567,12 @@
       const safeTech = escapeHtml(project.tech || "Umum");
       const safeJudul = escapeHtml(project.judul || "Tanpa Judul");
       const safeDeskripsi = project.deskripsi ? escapeHtml(project.deskripsi) : "";
-      const safeLink = /^https?:\/\//i.test(project.link || "") ? project.link : "#";
+      const rawLink = project.link || "";
+      const isExternal = /^https?:\/\//i.test(rawLink);
+      const isInternalHtml = /^[a-z0-9._/-]+\.html$/i.test(rawLink);
+      const safeLink = isExternal || isInternalHtml ? rawLink : "#";
+      const linkLabel = isExternal ? "Lihat di GitHub →" : "Buka Proyek →";
+      const externalAttrs = isExternal ? ' target="_blank" rel="noopener noreferrer"' : "";
 
       return `
         <article class="project-card">
@@ -567,7 +582,7 @@
             ${safeDeskripsi ? `<p class="muted">${safeDeskripsi}</p>` : ""}
           </div>
           <div>
-            <a href="${escapeHtml(safeLink)}" target="_blank" rel="noopener noreferrer">Lihat di GitHub →</a>
+            <a href="${escapeHtml(safeLink)}"${externalAttrs}>${linkLabel}</a>
           </div>
         </article>
       `;
@@ -619,15 +634,17 @@
           throw new Error("Daftar repositori kosong");
         }
 
-        activeProjects = repos.map((repo) => ({
+        const githubProjects = repos.map((repo) => ({
           judul: repo.name || "Repositori",
           tech: repo.language || "Web",
           deskripsi: repo.description ? repo.description : "",
           link: repo.html_url
         }));
+
+        activeProjects = [...featuredProjects, ...githubProjects];
       } catch (err) {
         // Fallback ke daftar proyek lokal bila API gagal atau limit tercapai
-        activeProjects = [...fallbackProjects];
+        activeProjects = [...featuredProjects, ...fallbackProjects];
       }
 
       activeFilter = "Semua";

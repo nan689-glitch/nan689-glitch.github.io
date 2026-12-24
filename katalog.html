@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Katalog Produk Interaktif menggunakan React dan DummyJSON REST API — Nanda Rahma Ayu Cahyaningtyas." />
+  <title>Katalog Produk Interaktif — Nanda Rahma Ayu Cahyaningtyas</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --bg-accent: radial-gradient(circle at top right, rgba(37, 99, 235, 0.10), transparent 45%);
+      --header-bg: rgba(255, 255, 255, 0.85);
+      --card: #ffffff;
+      --surface: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: rgba(37, 99, 235, 0.10);
+      --border: #e2e8f0;
+      --danger: #dc2626;
+      --danger-soft: rgba(220, 38, 38, 0.10);
+      --shadow: 0 10px 25px -12px rgba(15, 23, 42, 0.14);
+      --radius: 16px;
+    }
+
+    body.dark {
+      --bg: #0b1120;
+      --bg-accent: radial-gradient(circle at top right, rgba(96, 165, 250, 0.14), transparent 45%);
+      --header-bg: rgba(15, 23, 42, 0.85);
+      --card: #111c31;
+      --surface: #17233b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #60a5fa;
+      --accent-hover: #93c5fd;
+      --accent-soft: rgba(96, 165, 250, 0.14);
+      --border: #24324d;
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.14);
+      --shadow: 0 14px 30px -14px rgba(0, 0, 0, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: var(--bg);
+      background-image: var(--bg-accent);
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.6;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--header-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    @media (max-width: 719px) {
+      .site-header {
+        position: static;
+      }
+    }
+
+    .header-inner,
+    main,
+    footer {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 16px 20px;
+    }
+
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .brand-subtitle {
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    button,
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 600;
+      font-family: inherit;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    button:hover,
+    .btn-link:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    body.dark .btn-primary {
+      color: #0b1120;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    main {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      padding-top: 24px;
+      padding-bottom: 36px;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.45rem, 2.8vw, 1.95rem);
+      line-height: 1.25;
+    }
+
+    .muted {
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    @media (min-width: 640px) {
+      .controls {
+        grid-template-columns: 2fr 1fr;
+      }
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    input[type="search"],
+    select {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+
+    input[type="search"]:focus,
+    select:focus,
+    button:focus-visible,
+    .btn-link:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 600px) {
+      .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 960px) {
+      .products-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .product-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .product-thumb-wrap {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .product-thumb {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .thumb-fallback {
+      font-size: 0.85rem;
+      color: var(--muted);
+      padding: 12px;
+      text-align: center;
+    }
+
+    .product-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .category-badge {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: capitalize;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .product-title {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.35;
+    }
+
+    .product-price {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-top: auto;
+    }
+
+    .state-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px 20px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .state-box.error {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    .spinner {
+      width: 34px;
+      height: 34px;
+      border: 3px solid var(--border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--muted);
+      padding-bottom: 28px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone@7/babel.min.js"></script>
+
+  <script type="text/babel">
+    const { useState, useEffect } = React;
+    const PRODUCTS_API = "https://dummyjson.com/products?limit=30";
+
+    function ProductCard({ product }) {
+      const [imgFailed, setImgFailed] = useState(false);
+
+      return (
+        <article className="product-card">
+          <div className="product-thumb-wrap">
+            {!imgFailed && product.thumbnail ? (
+              <img
+                className="product-thumb"
+                src={product.thumbnail}
+                alt={product.title}
+                loading="lazy"
+                onError={() => setImgFailed(true)}
+              />
+            ) : (
+              <div className="thumb-fallback">Foto produk tidak tersedia</div>
+            )}
+          </div>
+          <div className="product-body">
+            <span className="category-badge">{product.category}</span>
+            <h2 className="product-title">{product.title}</h2>
+            <div className="product-price">${Number(product.price).toFixed(2)}</div>
+          </div>
+        </article>
+      );
+    }
+
+    function CatalogApp() {
+      const [products, setProducts] = useState([]);
+      const [loading, setLoading] = useState(true);
+      const [error, setError] = useState("");
+      const [searchQuery, setSearchQuery] = useState("");
+      const [selectedCategory, setSelectedCategory] = useState("Semua");
+      const [isDark, setIsDark] = useState(() => localStorage.getItem("portfolio-theme") === "dark");
+
+      useEffect(() => {
+        document.body.classList.toggle("dark", isDark);
+        localStorage.setItem("portfolio-theme", isDark ? "dark" : "light");
+      }, [isDark]);
+
+      async function fetchProducts() {
+        setLoading(true);
+        setError("");
+        try {
+          const res = await fetch(PRODUCTS_API);
+          if (!res.ok) {
+            throw new Error(`Gagal memuat data produk (HTTP ${res.status})`);
+          }
+          const data = await res.json();
+          setProducts(Array.isArray(data.products) ? data.products : []);
+        } catch (err) {
+          setError(err.message || "Terjadi kesalahan saat memuat katalog produk.");
+        } finally {
+          setLoading(false);
+        }
+      }
+
+      useEffect(() => {
+        fetchProducts();
+      }, []);
+
+      const categories = ["Semua", ...new Set(products.map((item) => item.category).filter(Boolean))];
+
+      const filteredProducts = products.filter((item) => {
+        const matchesTitle = item.title.toLowerCase().includes(searchQuery.trim().toLowerCase());
+        const matchesCategory = selectedCategory === "Semua" || item.category === selectedCategory;
+        return matchesTitle && matchesCategory;
+      });
+
+      function resetFilters() {
+        setSearchQuery("");
+        setSelectedCategory("Semua");
+      }
+
+      return (
+        <>
+          <header className="site-header">
+            <div className="header-inner">
+              <div className="brand">
+                <span className="brand-title">Katalog Produk Interaktif</span>
+                <span className="brand-subtitle">React + DummyJSON REST API</span>
+              </div>
+              <div className="header-actions">
+                <a className="btn-link" href="index.html">← Kembali ke Portofolio</a>
+                <button type="button" onClick={() => setIsDark((prev) => !prev)}>
+                  {isDark ? "Mode Terang" : "Mode Gelap"}
+                </button>
+              </div>
+            </div>
+          </header>
+
+          <main>
+            <section className="panel">
+              <h1>Eksplorasi Katalog Produk</h1>
+              <p className="muted">
+                Data diambil dari DummyJSON API dan disaring langsung di browser berdasarkan nama produk dan kategori.
+              </p>
+
+              <div className="controls">
+                <div className="field-group">
+                  <label className="field-label" htmlFor="searchInput">Cari produk</label>
+                  <input
+                    id="searchInput"
+                    type="search"
+                    placeholder="Ketik nama produk..."
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    disabled={loading || Boolean(error)}
+                  />
+                </div>
+
+                <div className="field-group">
+                  <label className="field-label" htmlFor="categorySelect">Filter kategori</label>
+                  <select
+                    id="categorySelect"
+                    value={selectedCategory}
+                    onChange={(e) => setSelectedCategory(e.target.value)}
+                    disabled={loading || Boolean(error)}
+                  >
+                    {categories.map((cat) => (
+                      <option key={cat} value={cat}>
+                        {cat}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+
+              {!loading && !error && (
+                <div className="status-bar">
+                  <span>Menampilkan {filteredProducts.length} dari {products.length} produk</span>
+                  {(searchQuery || selectedCategory !== "Semua") && (
+                    <button type="button" onClick={resetFilters}>Reset Filter</button>
+                  )}
+                </div>
+              )}
+            </section>
+
+            {loading && (
+              <div className="state-box" role="status" aria-live="polite">
+                <div className="spinner" aria-hidden="true"></div>
+                <p className="muted">Sedang memuat daftar produk...</p>
+              </div>
+            )}
+
+            {!loading && error && (
+              <div className="state-box error" role="alert">
+                <strong>Produk gagal dimuat</strong>
+                <p className="muted">{error}</p>
+                <button type="button" className="btn-primary" onClick={fetchProducts}>
+                  Coba Lagi
+                </button>
+              </div>
+            )}
+
+            {!loading && !error && filteredProducts.length === 0 && (
+              <div className="state-box">
+                <strong>Produk tidak ditemukan</strong>
+                <p className="muted">Coba ubah kata kunci pencarian atau pilih kategori "Semua".</p>
+                {(searchQuery || selectedCategory !== "Semua") && (
+                  <button type="button" className="btn-primary" onClick={resetFilters}>
+                    Tampilkan Semua Produk
+                  </button>
+                )}
+              </div>
+            )}
+
+            {!loading && !error && filteredProducts.length > 0 && (
+              <section className="products-grid" aria-label="Daftar produk">
+                {filteredProducts.map((product) => (
+                  <ProductCard key={product.id} product={product} />
+                ))}
+              </section>
+            )}
+          </main>
+
+          <footer>
+            © 2026 Nanda Rahma Ayu Cahyaningtyas — Proyek Day 3 Katalog Produk Interaktif
+          </footer>
+        </>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById("root"));
+    root.render(<CatalogApp />);
+  </script>
+</body>
+</html>
